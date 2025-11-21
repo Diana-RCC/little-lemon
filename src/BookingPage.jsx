@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { initializeTimes, updateTimes } from './utils/bookingApi';
+
 
 const BookingForm = () => {
-  // Placeholder form state and handler
   const [formData, setFormData] = useState({
     date: '',
     time: '20:00',
@@ -12,15 +13,31 @@ const BookingForm = () => {
     email: '',
   });
 
+  const [availableTimes, setAvailableTimes] = useState(initializeTimes());
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState('');
+
+  useEffect(() => {
+    // We only update if a date is actually selected
+    if (formData.date) {
+        const selectedDate = new Date(formData.date);
+        const newTimes = updateTimes(selectedDate);
+
+        setAvailableTimes(newTimes);
+
+        if (!newTimes.includes(formData.time)) {
+            setFormData(prev => ({ ...prev, time: newTimes[0] || '' }));
+        }
+    } else {
+        setAvailableTimes(initializeTimes());
+    }
+  }, [formData.date]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
   };
 
-  // Simulates API call for table reservation
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
@@ -55,7 +72,7 @@ const BookingForm = () => {
       <h3>Reserve Your Table</h3>
       <form onSubmit={handleSubmit} className="reservation-form">
 
-        {/* Date and Time Pickers */}
+        {}
         <div className="form-group">
           <label htmlFor="res-date">Choose Date*</label>
           <input
@@ -86,7 +103,7 @@ const BookingForm = () => {
           </select>
         </div>
 
-        {/* Number of Guests */}
+        {}
         <div className="form-group">
           <label htmlFor="guests">Number of Guests*</label>
           <input
@@ -102,7 +119,7 @@ const BookingForm = () => {
           />
         </div>
 
-        {/* Occasion */}
+        {}
         <div className="form-group">
           <label htmlFor="occasion">Occasion</label>
           <select
@@ -118,7 +135,7 @@ const BookingForm = () => {
           </select>
         </div>
 
-        {/* Customer Information Fields */}
+        {}
         <fieldset className="customer-info-fieldset">
             <legend>Your Details</legend>
             <div className="form-group">
@@ -155,7 +172,7 @@ const BookingForm = () => {
             </div>
         </fieldset>
 
-        {/* Submission and Messaging */}
+        {}
         <div className="submit-area">
             {message && <div className={`form-message ${message.startsWith('✅') ? 'success' : 'error'}`}>{message}</div>}
             <button
@@ -174,13 +191,13 @@ const BookingForm = () => {
 
 
 const BookingPage = () => (
-  <main className="booking-main">
+  <div className="booking-main">
     <section className="booking-banner">
-      <h1>Table Reservation</h1>
+      <h2>Table Reservation</h2>
       <p>Book your experience at Lemon, instantly and securely.</p>
     </section>
     <BookingForm />
-  </main>
+  </div>
 );
 
 export default BookingPage;

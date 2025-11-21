@@ -22,7 +22,7 @@ const App = () => {
       case 'menu':
       case 'about':
       case 'contact':
-        return <main className="coming-soon-page"><h2>{currentPage.charAt(0).toUpperCase() + currentPage.slice(1)} Coming Soon!</h2><p>Check back later for updates.</p></main>
+        return <div className="coming-soon-page"><h2>{currentPage.charAt(0).toUpperCase() + currentPage.slice(1)} Coming Soon!</h2><p>Check back later for updates.</p></div>
       default:
         return <HomePage navigate={navigate} />;
     }
@@ -34,11 +34,13 @@ const App = () => {
     document.title = pageTitle;
   }, [pageTitle]);
 
-  // THIS IS THE NECESSARY RETURN (inside the App function)
+
   return (
     <div className="app-root">
       <Header navigate={navigate} />
-      {renderPage()}
+      <main>
+         {renderPage()}
+      </main>
       <Footer />
     </div>
   );

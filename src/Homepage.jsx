@@ -6,12 +6,12 @@ import AboutSection from './AboutSection';
 
 
 const HomePage = ({ navigate }) => (
-    <main className="home-main">
+    <div className="home-main">
       <HeroSection navigate={navigate} />
       <HighlightsSection />
       <TestimonialsSection />
       <AboutSection />
-    </main>
+    </div>
   );
 
   export default HomePage

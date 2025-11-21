@@ -9,10 +9,10 @@ const HeroSection = ({ navigate }) => (
         <button className="btn-primary" onClick={() => navigate('booking')}>Book a Table</button>
       </div>
       <div className="hero-image">
-        <img 
-          src="https://placehold.co/300x350/F4CE14/111?text=Restaurant+Image" 
+        <img
+          src="/restauranfood.jpg"
           alt="Delicious dish served at Lemon restaurant"
-          onError={(e) => { e.target.src = 'https://placehold.co/300x350/999/fff?text=Placeholder'; }}
+          onError={(e) => { e.target.src = '/restauranfood.jpg'; }}
         />
       </div>
     </section>

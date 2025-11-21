@@ -12,15 +12,6 @@ const Footer = () => {
             <p>Mediterranean Delights.</p>
           </div>
 
-          <nav className="footer-nav">
-            <h4>Navigation</h4>
-            <ul>
-              <li><a href="#">Home</a></li>
-              <li><a href="#">Menu</a></li>
-              <li><a href="#">About</a></li>
-              <li><a href="#">Contact</a></li>
-            </ul>
-          </nav>
 
           <address className="footer-contact">
             <h4>Contact Us</h4>

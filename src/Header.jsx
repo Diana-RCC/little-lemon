@@ -5,8 +5,14 @@ const Header = ({ navigate }) => {
     return (
       <header className="header">
         <div className="header-logo" onClick={() => navigate('home')}>
-          {/* Placeholder Logo: Use a proper logo image in a real project */}
-          <h1>Lemon 🍋</h1>
+        <h1>
+        Lemon 🍋
+          </h1>
+        <img
+          src="/logo.png"
+          alt="Logo"
+          onError={(e) => { e.target.src = '/logo.png'; }}
+        />
         </div>
         <nav className="header-nav">
           <ul>

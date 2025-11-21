@@ -2,10 +2,10 @@ import React from 'react';
 
 const TestimonialsSection = () => {
   const testimonials = [
-    { rating: "⭐⭐⭐⭐⭐", text: "The food was authentic and incredibly fresh. Highly recommend the Greek Salad!", customer: "Sarah L." },
-    { rating: "⭐⭐⭐⭐", text: "Fast service and amazing ambiance. A perfect spot for dinner.", customer: "John B." },
+    { rating: "⭐⭐⭐⭐⭐", text: "Highly recommend the Greek Salad! It was amazing.", customer: "Patrick L." },
+    { rating: "⭐⭐⭐⭐", text: "Fast service and amazing ambiance. A perfect spot for dinner.", customer: "Alma B." },
     { rating: "⭐⭐⭐⭐⭐", text: "Lemon Dessert is a must-try. I've never had anything like it!", customer: "Maya P." },
-    { rating: "⭐⭐⭐⭐", text: "Great place, reasonable prices, and the staff are very friendly.", customer: "David R." },
+    { rating: "⭐⭐⭐⭐", text: "Great place, reasonable prices, and the staff are very friendly.", customer: "Peter R." },
   ];
 
   return (
