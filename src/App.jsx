@@ -1,35 +1,47 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React, { useState, useEffect } from 'react';
+import Header from './Header';
+import Footer from './Footer';
+import HomePage from './Homepage';
+import BookingPage from './BookingPage';
+import './App.css';
 
-function App() {
-  const [count, setCount] = useState(0)
+const App = () => {
+  const [currentPage, setCurrentPage] = useState('home');
 
+  const navigate = (page) => {
+    setCurrentPage(page);
+    window.scrollTo(0, 0);
+  };
+
+  const renderPage = () => {
+    switch (currentPage) {
+      case 'home':
+        return <HomePage navigate={navigate} />;
+      case 'booking':
+        return <BookingPage />;
+      case 'menu':
+      case 'about':
+      case 'contact':
+        return <main className="coming-soon-page"><h2>{currentPage.charAt(0).toUpperCase() + currentPage.slice(1)} Coming Soon!</h2><p>Check back later for updates.</p></main>
+      default:
+        return <HomePage navigate={navigate} />;
+    }
+  };
+
+  const pageTitle = currentPage === 'booking' ? 'Book a Table | Lemon' : 'Lemon - Fresh Mediterranean Cuisine';
+
+  useEffect(() => {
+    document.title = pageTitle;
+  }, [pageTitle]);
+
+  // THIS IS THE NECESSARY RETURN (inside the App function)
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}
+    <div className="app-root">
+      <Header navigate={navigate} />
+      {renderPage()}
+      <Footer />
+    </div>
+  );
+};
 
-export default App
+export default App;
